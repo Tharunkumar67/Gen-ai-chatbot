@@ -1,6 +1,7 @@
 
 from langchain_openai import ChatOpenAI
 import streamlit as st
+from openai import APIStatusError
 
 
 
@@ -20,11 +21,20 @@ for message in st.session_state.chat_history:
 
 ##connect llm
 
-llm = ChatOpenAI(
-    model="gemma4:31b",
-    api_key=st.secrets["OLLAMA_API_KEY"],
-    base_url="https://ollama.com/v1"
-)
+try:
+    response = llm.invoke(
+        input=[
+            {"role": "system", "content": "You are a helpful assistant"},
+            *st.session_state.chat_history
+        ]
+    )
+
+    assistant_response = response.content
+
+except APIStatusError as e:
+    st.error(f"API Error: {e.status_code}")
+    print("Error details:", e.response.text)
+    st.stop()
 
 user_prompt=st.chat_input("Ask me your question?")
 
