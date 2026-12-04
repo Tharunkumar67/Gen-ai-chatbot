@@ -1,4 +1,4 @@
-from langchain_ollama import ChatOllama
+
 from langchain_openai import ChatOpenAI
 import streamlit as st
 
@@ -21,7 +21,7 @@ for message in st.session_state.chat_history:
 ##connect llm
 
 llm = ChatOpenAI(
-    model="gpt-oss:20b-cloud",
+    model="gemma4:31b",
     api_key=st.secrets["OLLAMA_API_KEY"],
     base_url="https://ollama.com/v1"
 )
